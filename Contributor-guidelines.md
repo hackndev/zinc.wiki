@@ -19,11 +19,15 @@ Extensions to rust style:
 
 If the issue needs any serious prior discussion, please post it to the [mailing list][1].
 
-If you're done with the discussion or none is required and the issue contains all required data to work on it, mark it a *ready*.
+Your PR will be reviewed and the PR will either be merged or some changes may be requested. If changes were requested, please indicate when the PR has been updated by posting a comment containing "r?".
 
-If you started working on an issue or submitted a new PR, mark it as *in progress*. Do not use prefixes in subject (like '[WIP']).
+### Label guidelines for project members
 
-If your PR is ready to be reviewed, mark it as *ready for review*. A reviewer will take a look at your code and provide some feedback. There's no need to get back to *in progress* state if the changes are trivial and don't require additional discussion.
+*Ready* is used to indicate that an issue contains enough information to be started.
+
+*In progress* is for issues that someone is actively working on, or for PRs that are still being developed.
+
+*Read for review* is for PRs that are ready to be merged and need to be reviewed. If any substantial changes are required as a result of the review, the label should be changed to *in progress*.
 
 You can use [Waffle][2] to simplify the process of moving the issue from one state to another.
 
