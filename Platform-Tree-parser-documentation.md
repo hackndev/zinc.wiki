@@ -12,6 +12,7 @@ Here's how PT generation for `platformtree!()` macro works.
 Now, the process specifically for lpc17xx mcu. What happens in materializers.
 
 For each child node in mcu, [attach][6] [sets the dependency][7] (so that `mcu` node depends on child nodes) and [calls the corresponding materializer][8].
+
 1. `attach` for clock just [binds][9] the materializer. `mcu::clock` is the primary node that always must be present in PT, everything else depends on it.
 2. When called, materializer for clock [verifies node arguments][10], and [resolves][11] all the required values.
 3. It must verify that the clock config is reasonable (this code is missing).
