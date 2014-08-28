@@ -1,1 +1,1 @@
- * [Contributor guidelines]
+ * [[Contributor guidelines]]
