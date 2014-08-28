@@ -27,7 +27,7 @@ Your PR will be reviewed and the PR will either be merged or some changes may be
 
 *In progress* is for issues that someone is actively working on, or for PRs that are still being developed.
 
-*Read for review* is for PRs that are ready to be merged and need to be reviewed. If any substantial changes are required as a result of the review, the label should be changed to *in progress*.
+*Ready for review* is for PRs that are ready to be merged and need to be reviewed. If any substantial changes are required as a result of the review, the label should be changed to *in progress*.
 
 You can use [Waffle][2] to simplify the process of moving the issue from one state to another.
 
