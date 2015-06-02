@@ -13,38 +13,36 @@ The key elements in the chain worth noting are:
 * [CMSIS-DAP](https://developer.mbed.org/handbook/CMSIS-DAP): This is a standardized protocol over USB that provides access over USB to SWD/JTAG/CoreSight commands in a standardized way.
 * [PyOCD](https://github.com/mbedmicro/pyOCD): Implements the CMSIS-DAP protocol on the host side and exposes a GDB server.  GDB monitor commands can be sent to perform out-of-band operations like resetting the chip.
 
+
+# Basic GDB Setup
+
+## Build the code with debug symbols
+
+This builds the code with extra debug symbols and disables optimizations that make the code difficult for the debugger to trace (functions are inlined, etc.).
+
+```
+$ make DEBUG=true EXAMPLE_NAME=blink
+```
+
 # Install PyOCD
 
-On Linux (Ubuntu 14.04):
-
 ```
-$ sudo apt-get install libusb-1.0-0-dev
-$ sudo pip install pyusb
-$ git clone https://github.com/mbedmicro/pyOCD.git
-$ cd pyOCD
-$ sudo python setup.py install
+$ sudo pip install 
 ```
 
-**NOTE:** Hopefully these steps will become simpler in the future.
+**NOTE:** There is a PR to include this functionality in upstream, so hopefully this becomes even easier in the future: https://github.com/mbedmicro/pyOCD/pull/149.
 
-# Start the debugger
-
-From the pyOCD directory, run
+## Start the debugger
 
 ```
-$ sudo python tools/gdb_server.py
+$ sudo pyocd
 ```
 
-# Build the code with debug symbols
-
-**TODO:** Building with debug symbols currently requires modifying Makefile
-
-# Attach via GDB
+## Attach via GDB
 
 ```
 $ arm-none-eabi-gdb target/thumbv7m-none-eabi/debug/examples/blink
 (gdb) target remote localhost:3333
-...
 (gdb) load
 Loading section .vector, size 0xcc lma 0x0
 Loading section .debug_gdb_scripts, size 0x22 lma 0xcc
@@ -63,3 +61,57 @@ Program received signal SIGINT, Interrupt.
 #3  0x00000106 in blink::start () at examples/app_blink.rs:15
 #4  0x00000434 in main ()
 ...
+```
+
+# Eclipse Setup
+
+## Install Plugins
+
+Eclipse with the CDT (C/C++ Development Tools) has good support for debuggers based on GDB.  Install Eclipse with the CDT and add the following update sites and install the plugins:
+
+* RustDT (Rust Syntax Highlighting): https://rustdt.github.io/releases/
+* GNU ARM Cross Development Tools: http://gnuarmeclipse.sourceforge.net/updates
+* Embedded Systems Registers View: http://embsysregview.sourceforge.net/update
+
+## Create a new C/C++ Project
+
+Although there is a rust mode, I found the easiest way to set things up was to create a new "C/C++ Project with Existing Makefile".  Creating a Project makes it easier to navigate the code in order to set breakpoints and select the ELF File for Debugging.
+
+Select the root of the Zinc project (or your own project root) instead of the default source directory.
+
+## Create new Debug Configuration
+
+1. Select Run -> Debug Configurations.
+2. Hit New with "GDB OpenOCD Debugging" selected
+3. Setup Main Tab similar to this
+
+![Main Tab](http://i.imgur.com/uH92HYz.png)
+
+4. Setup Debugger Tab Similar to This
+
+![Debugger Tab](http://i.imgur.com/XHHrGQ8.png)
+
+You can go ahead and tweak other tabs to your hearts content but no other changes should be required out of the box to get something working.
+
+## Debug It
+
+With the configuration created, there are a few things you should do each time you want to debug:
+
+1. Make sure you have an up-to-date build with debug symbols
+2. Start up pyOCD again (each  time you end a session it will close)
+3. Start the Debugging Session
+
+When you start debugging, the debugger should stop at `main()`.  You can do normal debugger stuff from there.  Note that in many cases the early breakpoints may not resolve to a real line of code.  You can change the settings to not break on main and set your own breakpoints.
+
+## Viewing Peripheral Registers
+
+One final piece of functionality provided by the EmbSysRegView plugin that can be extremely helpful is the ability to view peripheral registers for the particular chip you are debugging.  In order to see the peripheral registers for your chip, there are a couple steps.
+
+1. Go to `Window -> Preferences -> C/C++ -> Debug -> EmbSys Register View` and configuration your chip/board.  If your board is not supported, it may be possible to add it if you can find its CMSIS-SVD definition.
+2. When in the Debug view, go to `Window -> Show View -> Other...` and add `Debug -> EmbSys Registers`.  This will add a new tab that will have all of the Peripheral registers for the chip.  You can read and modify peripheral registers from this view.
+
+## Pretty Picture
+
+If all works out, the end result should look something like this:
+
+![Debugging](http://i.imgur.com/ubel4oE.png)
