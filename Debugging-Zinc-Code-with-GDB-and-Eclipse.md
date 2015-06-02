@@ -24,21 +24,21 @@ This builds the code with extra debug symbols and disables optimizations that ma
 $ make DEBUG=true EXAMPLE_NAME=blink
 ```
 
-# Install PyOCD
+# Using GDB with PyOCD
+
+First, you will need to install pyOCD:
 
 ```
-$ sudo pip install 
+$ sudo pip install --pre -U https://github.com/mbedmicro/pyOCD/archive/master.zip
 ```
 
-**NOTE:** There is a PR to include this functionality in upstream, so hopefully this becomes even easier in the future: https://github.com/mbedmicro/pyOCD/pull/149.
-
-## Start the debugger
+You can start a GDB Server instance by doing
 
 ```
-$ sudo pyocd
+$ sudo pyocd-gdbserver
 ```
 
-## Attach via GDB
+With the server running and attached to the target, you can perform remote debugging with a GDB Client:
 
 ```
 $ arm-none-eabi-gdb target/thumbv7m-none-eabi/debug/examples/blink
